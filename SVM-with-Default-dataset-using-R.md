@@ -23,18 +23,18 @@ We applied following process for data modeling:
 
 * C= 2^(-5),2^(-3),….,2^15  and γ= 2^(-15),2^(-13),….,2^(-3)
 
-	Train the model again with selected parameters, run prediction on test set, generate the confusion matrix, calculate following performance metrics: accuracy rate, precision, recall and F1-score.
+	* Train the model again with selected parameters, run prediction on test set, generate the confusion matrix, calculate following performance metrics: accuracy rate, precision, recall and F1-score.
 
-accuracy≈  (∑▒〖correctly classified〗)/(∑▒samples)           
+* accuracy≈  (∑▒〖correctly classified〗)/(∑▒samples)           
 
-precision ≈  (true positives)/(true positives+false positive)
+* precision ≈  (true positives)/(true positives+false positive)
 
-recall ≈  (true positives)/positives      
+* recall ≈  (true positives)/positives      
 
-F1 score=  (2 × recall × precsision)/(recall+precision)
+* F1 score=  (2 × recall × precsision)/(recall+precision)
 
-	* Select the most suitable model base on F1-score, precision and recall as discussed at model assessment method.
-The R code is attached with this report. Results of different models are summarized in Fig. 2.
+* 	* Select the most suitable model base on F1-score, precision and recall as discussed at model assessment method.
+Results of different models are summarized in Fig. 2.
 
 Model	Best model’s parameters	Best performance	Confusion matrix	Accuracy rate	Precision	Recall	F1-score
 
