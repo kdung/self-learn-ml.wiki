@@ -20,41 +20,55 @@ We applied following process for data modeling:
 	* Separate the dataset into 2 sets: training set and test set, with ratio 80:20.
 	* Create 3 different train and test sets for 3 different combinations of input variables
 	* Tune with a list of parameters (cost C and lamda) from some certain ranges, which use 10-fold cross validation to select the best model. For most of popular SVM kernels, the recommended ranges for cost C and gamma as follow:
+
 C= 2^(-5),2^(-3),….,2^15  and γ= 2^(-15),2^(-13),….,2^(-3)
+
 	* Train the model again with selected parameters, run prediction on test set, generate the confusion matrix, calculate following performance metrics: accuracy rate, precision, recall and F1-score.
+
 accuracy≈  (∑▒〖correctly classified〗)/(∑▒samples)           
+
 precision ≈  (true positives)/(true positives+false positive)
+
 recall ≈  (true positives)/positives      
+
 F1 score=  (2 × recall × precsision)/(recall+precision)
+
 	* Select the most suitable model base on F1-score, precision and recall as discussed at model assessment method.
 The R code is attached with this report. Results of different models are summarized in Fig. 2.
 
 Model	Best model’s parameters	Best performance	Confusion matrix	Accuracy rate	Precision	Recall	F1-score
+
 RBF with income & balance	gamma = 2
 cost = 256	0.026625	pred    Yes    No
 Yes      20      10 
 No       43      1927	97.35%	0.67	0.32	0.43
+
 RBF with income & student	gamma = 4
 cost = 0.125	0.0335	pred    Yes    No
 Yes       0       0
 No       65      1935	96.75%	0	0	0
+
 RBF with balance & student	gamma = 0.5
 cost = 2	0.02675	pred    Yes    No
 Yes       19       11
 No       46      1924	97.15%	0.63	0.29	0.4
+
 Polynomial with income & balance	Degree = 3
 Cost = 4
 Coef.0 = 0	0.029125	pred    Yes    No
 Yes      15      7 
 No       48      1930	97.25%	0.65	0.24	0.35
+
 Polynomial with income & student	Degree = 3 cost = 4 coef.0 =  0	0.0335	pred    Yes    No
 Yes      0        0 
 No       65      1935	96.75%	0	0	0
+
 Polynomial with student & balance	Degree = 3
 Cost = 4
 Coef.0 = 0	0.02675	pred    Yes    No
 Yes      18      11 
 No       47      1924	97.1%	0.62	0.27	0.38
+
 Fig. 2 – Summary results of trained models
 
 From this summary table, the best performance model is RBF kernel with (balance, income) where F1-score = 0.43, with highest recall rate = 0.32 (most efficient in detecting default cases), it also gave out the highest accuracy (97.35%). As expected, with the same set of variables, models using Polynomial kernel gave out result not as good as the respective models with RBF kernel.
